@@ -1,0 +1,34 @@
+#!name=Locket Two - Full Features
+#!desc=Photobooth, Caption, CreateFilter and image rewrites
+
+[Script]
+
+# Photobooth
+pb_own_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://two1710.github.io/photobooth/Locket_PB_Own.js,timeout=60
+
+pb_own_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/generateFilteredImage,requires-body=1,max-size=0,script-path=https://two1710.github.io/photobooth/Locket_PB_Own.js,timeout=60
+
+# Caption
+cap_own_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/generateCaption,requires-body=1,max-size=0,script-path=https://two1710.github.io/photobooth/Locket_Caption_Own.js,timeout=60
+
+cap_own_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/generateCaption,requires-body=1,max-size=0,script-path=https://two1710.github.io/photobooth/Locket_Caption_Own.js,timeout=60
+
+# Create Filter
+cf_req = type=http-request,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters),requires-body=1,max-size=0,script-path=https://two1710.github.io/photobooth/Locket_CreateFilter.js,timeout=60
+
+cf_res = type=http-response,pattern=^https:\/\/api\.locketcamera\.com\/(createFilter|getFilters),requires-body=1,max-size=0,script-path=https://two1710.github.io/photobooth/Locket_CreateFilter.js,timeout=60
+
+[URL Rewrite]
+
+# Custom frames and filters
+^https:\/\/api\.locketcamera\.com\/assets\/(?:frames|filters)\/(my_[^?]*)(?:\?.*)?$ https://two1710.github.io/photobooth/$1 302
+
+# Photobooth image
+^https:\/\/api\.locketcamera\.com\/media\/pb_([0-9]{10})_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ https://photobooth-compose-drab.vercel.app/api/compose?k=$2&t=$1 302
+
+# AI Filter image
+^https:\/\/api\.locketcamera\.com\/media\/ai_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ https://locket-ai-filter.vercel.app/api/locket?k=$1 302
+
+[MITM]
+
+hostname = %APPEND% api.locketcamera.com, raw.githubusercontent.com, two1710.github.io, photobooth-compose-drab.vercel.app, locket-ai-filter.vercel.app
